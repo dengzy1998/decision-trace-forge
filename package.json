@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  },
+  "description": "Decision Trace \u2014 Keep the decision. Refresh the context. A Forge app linking Jira issues to Confluence decision records.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "license": "MIT",
+  "name": "decision-trace",
+  "private": true,
+  "scripts": {
+    "check": "for f in src/index.js src/transports.js src/forge-adapters.js src/domain/*.js test/*.js; do node --check \"$f\" || exit 1; done && echo 'node --check OK'",
+    "test": "node --test test/*.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
