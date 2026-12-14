@@ -1,4 +1,5 @@
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
+const Resolver = ResolverModule.default || ResolverModule;
 import { createService } from './domain/service.js';
 import { forgeDeps } from './forge-adapters.js';
 import { makeHandlers } from './transports.js';
