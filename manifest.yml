@@ -14,7 +14,8 @@ modules:
         function: resolver
       render: native
       title: Decision Trace status
-      description: Shows the Jira status for a configured issue key, fetched on render and Refresh.
+      description: Shows the Jira status for a configured issue key, fetched on render
+        and Refresh.
       config:
         openOnInsert: true
   rovo:agent:
@@ -76,7 +77,8 @@ modules:
       name: Get issue context
       function: getIssueContext
       actionVerb: GET
-      description: Get permission-checked context for a Jira issue, including summary, status, assignee and priority.
+      description: Get permission-checked context for a Jira issue, including summary,
+        status, assignee and priority.
       inputs:
         issueKey:
           title: Issue key
@@ -92,7 +94,8 @@ modules:
       name: Create decision page
       function: createDecisionPage
       actionVerb: CREATE
-      description: Create a Confluence decision page linked to a Jira issue, with context, options, decision and consequences.
+      description: Create a Confluence decision page linked to a Jira issue, with
+        context, options, decision and consequences.
       inputs:
         issueKey:
           title: Issue key
@@ -138,7 +141,8 @@ modules:
           title: Confirm copy to Confluence
           type: boolean
           required: true
-          description: True only after the user confirms Jira details will be copied into the selected space.
+          description: True only after the user confirms Jira details will be copied into
+            the selected space.
         operationId:
           title: Operation ID
           type: string
@@ -148,7 +152,8 @@ modules:
       name: List linked decision pages
       function: listLinkedPages
       actionVerb: GET
-      description: List Confluence decision pages linked to a Jira issue that the user can access.
+      description: List Confluence decision pages linked to a Jira issue that the user
+        can access.
       inputs:
         issueKey:
           title: Issue key
@@ -164,7 +169,8 @@ modules:
       name: Sync decision page
       function: syncDecisionPage
       actionVerb: UPDATE
-      description: Refresh only the Jira context table on a decision page, preserving all human-written decision sections.
+      description: Refresh only the Jira context table on a decision page, preserving
+        all human-written decision sections.
       inputs:
         issueKey:
           title: Issue key
@@ -180,12 +186,15 @@ modules:
           title: Include description excerpt
           type: boolean
           required: false
-          description: Omit to preserve the page policy. True refreshes an existing excerpt row; adding an excerpt to a page that has none also requires confirmCopy.
+          description: Omit to preserve the page policy. True refreshes an existing
+            excerpt row; adding an excerpt to a page that has none also requires
+            confirmCopy.
         confirmCopy:
           title: Confirm copy to Confluence
           type: boolean
           required: false
-          description: Required only when adding a description excerpt to a page that did not have one; not required to refresh an existing excerpt.
+          description: Required only when adding a description excerpt to a page that did
+            not have one; not required to refresh an existing excerpt.
   function:
     - key: resolver
       handler: index.handler
@@ -210,9 +219,7 @@ permissions:
     - read:page:confluence
     - write:page:confluence
 app:
-  # TODO(owner): run `forge register` in this directory; it replaces this
-  # placeholder with the real app id. Do not deploy with the placeholder.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/e34ef9f1-7350-476e-a545-667690a8d2d1
   runtime:
     name: nodejs24.x
     memoryMB: 256
